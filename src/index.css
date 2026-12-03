@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canopy-950: #070f0b;
+  --canopy-900: #0b1610;
+  --canopy-850: #102018;
+  --canopy-800: #162a20;
+  --goke-300: #b5df5e;
+  --goke-400: #9ecc48;
+  --goke-500: #8cb241;
+  --goke-600: #71962b;
+  --mineral-50: #f7f8f5;
+  --mineral-100: #efefe9;
+  --mineral-200: #e2e4dc;
+  --mineral-900: #131b16;
+
+  /* Precision easing tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Manrope', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--mineral-900);
+  background-color: var(--mineral-50);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+}
+
+/* Branded browser surfaces */
+::selection {
+  background-color: var(--goke-400);
+  color: var(--canopy-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--goke-500);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mineral-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8c2b5;
+  border-radius: 999px;
+  border: 2px solid var(--mineral-100);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7d8e7b;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display-tight {
+  font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Signature slow cinematic push-in for hero photography */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 8.5s var(--ease-out) forwards;
+  will-change: transform;
+}
+
+/* Controlled studio image swap transition */
+@keyframes studioSwapIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.965) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.studio-swap {
+  animation: studioSwapIn 360ms var(--ease-out) both;
+}
+
+/* Partner ticker — pure linear GPU transform */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partner-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.partner-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll reveal primitive */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition-property: opacity, transform;
+  transition-duration: 540ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.reveal-item[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Precision button press feedback */
+.btn-press {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+/* Drawer / modal entrance */
+@keyframes panelEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panelEnter 240ms var(--ease-drawer) both;
+}
+
+/* Pointer-gated hover motion (never triggers sticky hover on touchscreens) */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition-property: transform, border-color, box-shadow;
+    transition-duration: 240ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+  .hover-img-zoom {
+    transition-property: transform;
+    transition-duration: 420ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .group:hover .hover-img-zoom {
+    transform: scale(1.04);
+  }
+  .hover-arrow {
+    transition-property: transform;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .group:hover .hover-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Accessible reduced motion: gentler opacity transitions, drop positional movement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-ken-burns,
+  .studio-swap,
+  .panel-enter {
+    animation: none;
+  }
+  .partner-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0.01ms;
+  }
+  .hover-lift:hover,
+  .group:hover .hover-img-zoom,
+  .group:hover .hover-arrow,
+  .btn-press:active {
+    transform: none;
+  }
+}
